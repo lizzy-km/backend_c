@@ -1,0 +1,11 @@
+services:
+  auth-server:
+    build: .
+    ports:
+      - "8443:8443"
+    environment:
+      - PORT=8443
+      - TLS_CERT=certs/server.crt
+      - TLS_KEY=certs/server.key
+      - JWT_PRIVATE_KEY=certs/jwt_private.pem
+      - JWT_PUBLIC_KEY=certs/jwt_public.pem
